@@ -1,0 +1,210 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{space}{xeCJK}
+%
+\documentclass[
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[]{Noto Serif CJK SC}
+          \fi
+  \ifLuaTeX
+    \usepackage[]{luatexja-fontspec}
+    \setmainjfont[]{Noto Serif CJK SC}
+  \fi
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{三光子干涉与共同双模滤波}\label{ux4e09ux5149ux5b50ux5e72ux6d89ux4e0eux5171ux540cux53ccux6a21ux6ee4ux6ce2}
+
+\textbf{理论研究札记 · 独立光源 · 有限维}
+
+能否在不重构内部态的情况下，用干涉数据估计最优共同双模滤波器的平均拒绝概率？本文给出小泄漏区间内行列式信号的精确上包络，并在光子两两分离的条件下给出反向估计。数据不能确定滤波器的具体方向。
+
+\subsection{1
+可观测量与命题}\label{ux53efux89c2ux6d4bux91cfux4e0eux547dux9898}
+
+无损傅里叶三端口每路输入一个光子。内部态 \(A,B,C\)
+相互独立，制备分布稳定，均为同一 \(m\ge3\)
+维复空间中的单位迹半正定矩阵（可补零）。光路只作用于路径，理想探测器不分辨内部模式。另用平衡双端口，以完全可区分情形为基准测量
+HOM 可见度 \(v_{ij}=\mathrm{Tr}(\rho_i\rho_j)\)。记
+
+\[S=\sum_{i<j}v_{ij},\quad \delta=1-\max_{i<j}v_{ij},\quad T=\mathrm{Tr}(ABC).\]
+
+每个输出各有一个光子的概率满足已知傅里叶干涉公式 {[}1{]}
+
+\[9P_{111}=2-S+4\mathrm{Re}\,T,\qquad D=(9P_{111}-S)/2=1-S+2\mathrm{Re}\,T.\]
+
+六种分配的振幅是 \(3^{-3/2}\omega^{\sum_j j\sigma(j)}\)，下标从 0 到
+2，\(\omega=e^{2\pi i/3}\)。交叉项按相对置换分组，以 \(1/9\)
+为单位，每个恒等、对换、三循环的系数分别是 \(2,-1,2\)。内部态缩并给出
+\(1,v_{ij},T\) 或其共轭。独立平均借助多线性把纯态计算推广至混合态。
+
+令 \(L\) 为 \(H=A+B+C\)
+除最大两个特征值之外的谱和。即在所有秩二正交投影上取
+\(L=\min_P\mathrm{Tr}[(I-P)H]\)，在本征基中最大化保留权重即得。等概率抽取输入光子时平均拒绝率为
+\(L/3\)。
+
+\textbf{定理} 对所有上述三元组，
+
+\[\boxed{\frac{2}{27}\delta L\le D\le f(L)},\quad f(u)=r(3-r)^2/4,\quad r=\min(u,1).\]
+
+\newpage
+
+\subsection{2 证明与常数}\label{ux8bc1ux660eux4e0eux5e38ux6570}
+
+从各自谱分解中独立抽取单位向量。展开可知三个向量的格拉姆行列式期望为
+\(D\)。每次抽样的三个投影之和与格拉姆矩阵有相同非零谱（奇异值分解）。最小格拉姆特征值为
+\(u\in[0,1]\) 时，另两个之和为 \(3-u\)，乘积至多为
+\((3-u)^2/4\)。故行列式至多为 \(f(u)\)。线性代价的下确界是凹函数，所以
+\(\mathbb E u\le L\)。在 1 以下有 \(f''(u)=(6u-12)/4\)，到 1
+时斜率连续降至零，应用詹森不等式即得上界。
+
+任取 \(0\le u\le1\)，把三个两两夹角为 120 度的平面单位向量乘以
+\(\sqrt{1-u/3}\)，再加上同一长度为 \(\sqrt{u/3}\)
+的垂直分量。平面向量和为零，缩放前投影和为 \(3I_2/2\)，故所得谱恰为
+\(((3-u)/2,(3-u)/2,u)\)。因此零点附近的线性常数 \(9/4\) 也不能降低。
+
+反向界中 \(e_k\) 表示特征值的初等对称和。令
+\(M=xA+yB+zC\)，\(p=e_3(M)\)。四个变量虚部为正时，\(tI+M\)
+的虚部正定，故行列式不为零。对各矩阵作列分解并用柯西--比内公式可知系数非负。对
+\(t\) 求 \(m-3\) 次导后取零即得
+\((m-3)!\,p\)。由单变量高斯--卢卡斯定理（关于 \(t\) 的首项系数恒定）及
+\(t=i\epsilon\)
+趋零的赫尔维茨极限定理，除恒零外仍稳定。齐次性允许把上半平面旋转至右半平面。
+
+柯西--比内展开中每源选一列，再求各子式模方之和，即得 \(xyz\) 系数为
+\(D\)。若 \(p\) 恒零则 \(H\)
+秩至多二。否则对非负系数稳定三元齐次三次式应用 Gurvits 定理 {[}4{]}，
+
+\[D\ge(3!/3^3)\inf_{x,y,z>0}p/(xyz).\]
+
+\newpage
+
+\subsection{3
+容量、退化与测量}\label{ux5bb9ux91cfux9000ux5316ux4e0eux6d4bux91cf}
+
+每组正变量都可连同光源一起重排为 \(x\ge y\ge z\)。以 \(\lambda_i\) 表示
+\(M\) 的特征值。下式每个删去两项后的和至少为 \(M\) 的谱尾，由
+\(M\ge zH\) 和投影极小式又至少为 \(zL\)。于是
+
+\[3p=\sum_{i<j}\lambda_i\lambda_j\sum_{k\ne i,j}\lambda_k\ge zL e_2(M)\ge zLxy\delta.\]
+
+由 \(2e_2=(\mathrm{Tr}M)^2-\mathrm{Tr}(M^2)\) 得 \(xy\) 的系数为
+\(1-\mathrm{Tr}(AB)\)，其余项均非负。这在取下确界前即给出一致界。本文未解决下界常数的最优性。
+
+当 \(\delta>0\) 时，信号为零等价于存在共同二维空间。若
+\(\delta=0\)，希尔伯特--施密特柯西不等式取等迫使两态为相同纯态，第三态任意时信号均为零。以对角元表示，取
+
+\[A=(1,0,0),\quad B=(1-t,t,0),\quad C=(0,1/2,1/2),\quad 0\le t\le1/3.\]
+
+此时 \(L=1/2,\ \delta=t\)，唯一互异分配给出
+\(D=t/2\)。故即使只考虑正间隔，也不能用 \(c>0,\alpha<1\) 的
+\(c\delta^\alpha L\) 作一致下界。
+
+\includegraphics[width=0.68\textwidth,height=\textheight]{bounds.png}
+
+\newpage
+
+\subsection{4
+数据能辨别什么}\label{ux6570ux636eux80fdux8fa8ux522bux4ec0ux4e48}
+
+纯态格拉姆矩阵对角元取一，非对角元全取 \(+1/2\) 或全取
+\(-1/2\)。两谱分别为 \((2,1/2,1/2)\) 和 \((0,3/2,3/2)\)，均可实现。两者
+\(S=3/4\) 且所有成对数据相同，但 \(P_{111}\) 分别为 \(7/36\) 和
+\(1/12\)，\(L\) 分别为 \(1/2\) 和零。仅凭重叠的检验 {[}3{]}
+必须对两者都保留二维可能。对前者，简单线性估计已能保证 \(L\ge 2/9\)。
+
+若概率及各可见度的同时绝对误差界分别为 \(a,b\)，令
+\(h=(9a+3b)/2\)，\(g=1-\max\hat v_{ij}-b\)。相容数据满足
+
+\[\frac49\max(0,\hat D-h)\le L,\qquad L\le\frac{27(\hat D+h)}{2g}\quad(g>0).\]
+
+首界可在 \([0,1]\) 反解 \(f\) 加强。例如
+\(\hat D=0.001,\ h=0.0002,\ g=0.6\) 时平均拒绝率至多
+0.009。误差须含标定不确定性，本文不预设抽样置信度。相关输入会破坏反向界。均匀抽取三个基标签中的两个不同标签，随机排列第一标签的两份与第二标签的一份。每次行列式为零，各对平均交换重叠为
+\(1/3\)，但边缘态均为 \(I/3\)，故
+\(L=1\)。两类数据也不能自证独立性，因为三元相位余弦取零时，存在两两重叠平方均为
+\(1/3\) 的平面纯态组。
+
+\subsection{文献}\label{ux6587ux732e}
+
+{[}1{]} Menssen et al.,
+\href{https://arxiv.org/abs/1609.09804}{Distinguishability and
+many-particle interference}, Eq. 4 and appendix.
+
+{[}2{]} Jones et al.,
+\href{https://arxiv.org/abs/2201.04655}{Distinguishability and mixedness
+in quantum interference}, Eq. 5.
+
+{[}3{]} Giordani et al., \emph{Witnesses of coherence and dimension from
+multiphoton indistinguishability tests} (2021).
+
+{[}4{]} Gurvits, \href{https://arxiv.org/abs/0711.3496}{Van der
+Waerden/Schrijver-Valiant like Conjectures and Stable \ldots{}}.
+
+\end{document}

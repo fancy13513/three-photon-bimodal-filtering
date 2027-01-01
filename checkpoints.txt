@@ -1,0 +1,4 @@
+01. D=1-S+2 Re T. L tail of sum after two. Pure Gram det <=9L/4 via trace then concavity. e3>=e2 tail/3, e2>=xy delta, Gurvits 0711.3496 gives 2/27. Optical prior 2201.04655,1609.09804.
+02. Fourier weights checked. Upper f concave through 1 then constant. Complex exact comparison requires canonical expansion.
+03. Full proofs, controls and sensitivity in paper.txt.
+04. Bilingual vector PDFs rendered. XeLaTeX format absent. Type 3 outlines fixed CJK glyph display.
